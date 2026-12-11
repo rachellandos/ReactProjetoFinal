@@ -1,16 +1,26 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function Homepage() {
 
     const location = useLocation();
-    const message = location.state?.message;
+    const [message, setMessage] = useState(location.state?.message);
+
+    useEffect(() => {
+        if (!message) return;
+
+        const timer = setTimeout(() => {
+            setMessage(null);
+        }, 3000);
+
+        return () => clearTimeout(timer);
+
+    }, [message]);
 
     return (
         <div>
-            <div class="alert theme-success" role="alert">
-                {message && <div>{message}</div>}
-            </div>
-
+            
+                {message && <div class="alert theme-success" role="alert">{message}</div>}
             <h1>Homepage</h1>
 
         </div>

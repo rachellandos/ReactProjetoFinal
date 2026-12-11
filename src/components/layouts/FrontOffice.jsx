@@ -1,0 +1,28 @@
+import { Link, Outlet } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
+
+
+//elementos a expandir para todas as rotas
+export default function FrontOffice() {
+
+    const { logout, user } = useAuth();
+
+    return <>
+        <nav className="nav">
+            <Link className="nav-link" to={"/"}>Homepage</Link>
+
+            {!user ? (
+                <div>
+                    <Link className="btn-outline theme-accent" to="/login">Login</Link> <br />
+                </div>
+            ) : (
+                <div className="d-flex flex-wrap gap-3">
+                    <button className="btn-outline theme-accent" onClick={logout}>Logout</button>
+                </div>
+            )}
+
+        </nav>
+        <Outlet />
+        <p>Rodapé</p>
+    </>
+}

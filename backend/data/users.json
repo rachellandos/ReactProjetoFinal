@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Sara Margarida Cordeiro Monteiro",
+    "email": "sara.c.mon@gmail.com",
+    "password": "sara.c.mon@gmail.com",
+    "termsAndConditions": true,
+    "role": "student"
+  },
+  {
+    "name": "Claudia",
+    "email": "claudia@gmail.com",
+    "password": "claudia@gmail.com",
+    "termsAndConditions": true,
+    "role": "student"
+  }
+]

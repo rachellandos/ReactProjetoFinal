@@ -50,6 +50,18 @@ app.post("/signup", async (req, res) => {
   res.status(200).json({ message: "User Inserted!" });
 });
 
+// rota de registo de pratos
+app.post("/addMeals", async (req, res) => {
+  const fileContent = await fs.readFile("./data/meals.json");
+  const meals = JSON.parse(fileContent);
+
+  const newMeal = req.body;
+  meals.push(newMeal);
+
+  await fs.writeFile("./data/meals.json", JSON.stringify(meals, null, 2));
+  res.status(200).json({ message: "Meals Inserted!" });
+});
+
 // rota de login
 app.post("/login", async (req, res) => {
   const fileContent = await fs.readFile("./data/users.json");

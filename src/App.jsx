@@ -8,7 +8,8 @@ import FrontOffice from './components/layouts/FrontOffice';
 import ErrorPage from './pages/ErrorPage';
 import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider } from './contexts/AuthProvider'
+import Meals from './pages/Meals';
 
 const routes = createBrowserRouter([
   {
@@ -18,15 +19,18 @@ const routes = createBrowserRouter([
       { path: "/", element: <Homepage /> },
       { path: "/register", element: <Signup /> },
       { path: "/login", element: <Login /> },
+      { path: "/add-meals", element: <Meals /> }
     ]
   }
 ]);
 
 function App() {
   return (
-    <AuthProvider>
-      <RouterProvider router={routes} />
-    </AuthProvider>
+    <div>
+      <AuthProvider>
+        <RouterProvider router={routes} />
+      </AuthProvider>
+    </div>
   );
 }
 

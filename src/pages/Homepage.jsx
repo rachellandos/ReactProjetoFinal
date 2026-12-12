@@ -20,7 +20,7 @@ export default function Homepage() {
     return (
         <div>
             
-                {message && <div class="alert theme-success" role="alert">{message}</div>}
+                {message && <div className="alert theme-success" role="alert">{message}</div>}
             <h1>Homepage</h1>
 
         </div>

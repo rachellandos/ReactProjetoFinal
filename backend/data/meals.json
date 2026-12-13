@@ -1,3 +1,12 @@
 [
-
+  {
+    "type": "starter",
+    "name": "Sopa",
+    "price": "4"
+  },
+  {
+    "type": "dessert",
+    "name": "tiramisu",
+    "price": "6"
+  }
 ]

@@ -9,6 +9,7 @@ export default function FrontOffice() {
     return <>
         <nav className="nav">
             <Link className="nav-link" to={"/"}>Homepage</Link>
+            <Link className="nav-link" to={"/menu"}>Menu</Link>
 
             {!user ? (
                 <div>

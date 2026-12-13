@@ -10,6 +10,7 @@ import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
 import { AuthProvider } from './contexts/AuthProvider'
 import Meals from './pages/Meals';
+import Menu from './pages/Menu';
 
 const routes = createBrowserRouter([
   {
@@ -19,7 +20,9 @@ const routes = createBrowserRouter([
       { path: "/", element: <Homepage /> },
       { path: "/register", element: <Signup /> },
       { path: "/login", element: <Login /> },
-      { path: "/add-meals", element: <Meals /> }
+      { path: "/add-meals", element: <Meals /> },
+      { path: "/menu", element: <Menu /> }
+
     ]
   }
 ]);

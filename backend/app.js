@@ -14,16 +14,18 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/places", async (req, res) => {
-  const fileContent = await fs.readFile("./data/places.json");
-  const placesData = JSON.parse(fileContent);
-  res.status(200).json({ places: placesData });
+// get dos meals
+app.get("/meals", async (req, res) => {
+  const fileContent = await fs.readFile("./data/meals.json");
+  const meals = JSON.parse(fileContent);
+  res.status(200).json( meals );
 });
 
-app.get("/user-places", async (req, res) => {
-  const fileContent = await fs.readFile("./data/user-places.json");
-  const places = JSON.parse(fileContent);
-  res.status(200).json({ places });
+// Get dos meals selecionados pelo user
+app.get("/user-meals", async (req, res) => {
+  const fileContent = await fs.readFile("./data/user-meals.json");
+  const meals = JSON.parse(fileContent);
+  res.status(200).json({ meals });
 });
 
 app.get("/users", async (req, res) => {

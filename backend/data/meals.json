@@ -1,12 +1,22 @@
-[
-  {
-    "type": "starter",
-    "name": "Sopa",
-    "price": "4"
-  },
-  {
-    "type": "dessert",
-    "name": "tiramisu",
-    "price": "6"
-  }
-]
+{
+  "starter": [
+    {
+      "type": "starter",
+      "name": "sopa de peixe",
+      "price": 8
+    },
+    {
+      "type": "starter",
+      "name": "creme de cenoura",
+      "price": 6
+    }
+  ],
+  "main-course": [],
+  "dessert": [
+    {
+      "type": "dessert",
+      "name": "tiramisu",
+      "price": 6
+    }
+  ]
+}

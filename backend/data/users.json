@@ -1,3 +1,9 @@
 [
-
+    {
+        "name": "Rachel",
+        "email": "rachel@gmail.com",
+        "password": "rachel@gmail.com",
+        "termsAndConditions": true,
+        "role": "admin"
+    }
 ]

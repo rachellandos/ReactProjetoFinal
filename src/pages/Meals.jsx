@@ -16,7 +16,7 @@ export default function Meals() {
         const meal = {
             type,
             name,
-            price
+            price: Number(price)
         };
 
 

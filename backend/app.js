@@ -56,7 +56,7 @@ app.post("/addMeals", async (req, res) => {
   const meals = JSON.parse(fileContent);
 
   const newMeal = req.body;
-  meals.push(newMeal);
+  meals[newMeal.type].push(newMeal);
 
   await fs.writeFile("./data/meals.json", JSON.stringify(meals, null, 2));
   res.status(200).json({ message: "Meals Inserted!" });

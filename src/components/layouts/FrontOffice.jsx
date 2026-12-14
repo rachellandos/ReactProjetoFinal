@@ -9,7 +9,6 @@ export default function FrontOffice() {
     return <>
         <nav className="nav">
             <Link className="nav-link" to={"/"}>Homepage</Link>
-            <Link className="nav-link" to={"/menu"}>Menu</Link>
 
             {!user ? (
                 <div>
@@ -17,6 +16,8 @@ export default function FrontOffice() {
                 </div>
             ) : (
                 <div className="d-flex">
+                        <Link className="nav-link" to={"/menu"}>Menu</Link>
+
                         <button className="btn-outline theme-accent" onClick={logout}>Logout</button>
                 </div>
             )}

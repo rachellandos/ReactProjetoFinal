@@ -1,15 +1,29 @@
 [
     {
+        "name": "Admin",
+        "email": "admin@gmail.com",
+        "password": "admin@gmail.com",
+        "termsAndConditions": true,
+        "role": "customer"
+    },
+    {
         "name": "Rachel",
         "email": "rachel@gmail.com",
         "password": "rachel@gmail.com",
         "termsAndConditions": true,
-        "role": "admin"
+        "role": "customer"
     },
     {
         "name": "Claudia",
         "email": "claudia@gmail.com",
         "password": "claudia@gmail.com",
+        "termsAndConditions": true,
+        "role": "customer"
+    },
+    {
+        "name": "Maria",
+        "email": "maria@gmail.com",
+        "password": "maria@gmail.com",
         "termsAndConditions": true,
         "role": "customer"
     }

@@ -11,6 +11,8 @@ import Login from './pages/auth/Login';
 import { AuthProvider } from './contexts/AuthProvider'
 import Meals from './pages/Meals';
 import Menu from './pages/Menu';
+import HomepageBO from './pages/HomepageBO';
+import BackOffice from './components/layouts/BackOffice';
 
 const routes = createBrowserRouter([
   {
@@ -20,9 +22,16 @@ const routes = createBrowserRouter([
       { path: "/", element: <Homepage /> },
       { path: "/register", element: <Signup /> },
       { path: "/login", element: <Login /> },
-      { path: "/add-meals", element: <Meals /> },
-      { path: "/menu", element: <Menu /> }
-
+      { path: "/menu", element: <Menu /> },
+    ]
+  },
+  {
+    path: "/management", element: <BackOffice />,
+    errorElement: <ErrorPage />,
+    children: [
+      { path: "/management/homepage", element: <HomepageBO /> },
+      { path: "/management/add-meals", element: <Meals /> },
+      { path: "/management", element: <HomepageBO /> },
     ]
   }
 ]);

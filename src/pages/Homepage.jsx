@@ -22,7 +22,6 @@ export default function Homepage() {
             
                 {message && <div className="alert theme-success" role="alert">{message}</div>}
             <h1>Homepage</h1>
-
         </div>
     );
 }

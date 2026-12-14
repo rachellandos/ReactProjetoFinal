@@ -18,11 +18,6 @@ export default function FrontOffice() {
             ) : (
                 <div className="d-flex">
                         <button className="btn-outline theme-accent" onClick={logout}>Logout</button>
-                    {(user.role == 'admin') &&
-                        <>
-                            <Link className="nav-link" to="/add-meals">Adicionar Pratos</Link> <br />
-                        </>
-                    }
                 </div>
             )}
 

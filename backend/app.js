@@ -14,42 +14,16 @@ app.use((req, res, next) => {
   next();
 });
 
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+///////////////////////// MEALS //////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
 // get dos meals
 app.get("/meals", async (req, res) => {
   const fileContent = await fs.readFile("./data/meals.json");
   const meals = JSON.parse(fileContent);
   res.status(200).json( meals );
-});
-
-// Get dos meals selecionados pelo user
-app.get("/user-meals", async (req, res) => {
-  const fileContent = await fs.readFile("./data/user-meals.json");
-  const meals = JSON.parse(fileContent);
-  res.status(200).json({ meals });
-});
-
-app.get("/users", async (req, res) => {
-  const fileContent = await fs.readFile("./data/users.json");
-  const users = JSON.parse(fileContent);
-  res.status(200).json({ users });
-});
-
-app.put("/user-places", async (req, res) => {
-  const places = req.body.places;
-  await fs.writeFile("./data/user-places.json", JSON.stringify(places));
-  res.status(200).json({ message: "User places updated!" });
-});
-
-// rota de registo
-app.post("/signup", async (req, res) => {
-  const fileContent = await fs.readFile("./data/users.json");
-  const users = JSON.parse(fileContent);
-
-  const newUser = req.body;
-  users.push(newUser);
-
-  await fs.writeFile("./data/users.json", JSON.stringify(users, null, 2));
-  res.status(200).json({ message: "User Inserted!" });
 });
 
 // rota de registo de pratos
@@ -62,6 +36,72 @@ app.post("/addMeals", async (req, res) => {
 
   await fs.writeFile("./data/meals.json", JSON.stringify(meals, null, 2));
   res.status(200).json({ message: "Meals Inserted!" });
+});
+
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+///////////////////////// USERS //////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+app.get("/users", async (req, res) => {
+  const fileContent = await fs.readFile("./data/users.json");
+  const users = JSON.parse(fileContent);
+  res.status(200).json({ users });
+});
+
+
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////// USER MEALS //////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+app.put("/user-meals", async (req, res) => {
+  const meals = req.body.meals;
+  await fs.writeFile("./data/user-meals.json", JSON.stringify(meals));
+  res.status(200).json({ message: "User meals updated!" });
+});
+
+// Get dos meals selecionados pelo user
+app.get("/user-meals", async (req, res) => {
+  const fileContent = await fs.readFile("./data/user-meals.json");
+  const meals = JSON.parse(fileContent);
+  res.status(200).json({ meals });
+});
+
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+////////////////////   ORDERS   //////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+app.put("/orders", async (req, res) => {
+  const orders = req.body.orders;
+  await fs.writeFile("./data/orders.json", JSON.stringify(orders));
+  res.status(200).json({ message: "Orders updated!" });
+});
+
+// Get dos meals selecionados pelo user
+app.get("/orders", async (req, res) => {
+  const fileContent = await fs.readFile("./data/orders.json");
+  const orders = JSON.parse(fileContent);
+  res.status(200).json({ orders });
+});
+
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+////////////////// LOGIN E REGISTRATION //////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+
+// rota de registo
+app.post("/signup", async (req, res) => {
+  const fileContent = await fs.readFile("./data/users.json");
+  const users = JSON.parse(fileContent);
+
+  const newUser = req.body;
+  users.push(newUser);
+
+  await fs.writeFile("./data/users.json", JSON.stringify(users, null, 2));
+  res.status(200).json({ message: "User Inserted!" });
 });
 
 // rota de login
@@ -89,6 +129,12 @@ app.post("/login", async (req, res) => {
   res.json(AuthUser);
 });
 
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+////////////////////   OUTROS   //////////////////////////////
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
+
 // 404
 app.use((req, res, next) => {
   if (req.method === "OPTIONS") {
@@ -98,5 +144,5 @@ app.use((req, res, next) => {
 });
 
 app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000/places");
+  console.log("Server running on http://localhost:3000/meals");
 });

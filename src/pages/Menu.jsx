@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-// import { updatePlaces } from '../https';
+import { updateMeals } from '../https';
 import api from '../services/api';
-// import PlacesForm from './PlacesForm';
+import MealsList from '../components/MealsList/MealsList';
+// import MealsForm from './MealsForm';
 
 
 export default function Menu() {
@@ -9,89 +10,77 @@ export default function Menu() {
     const [mainCourse, setMainCourse] = useState([])
     const [dessert, setDessert] = useState([])
     const [message, setMessage] = useState();
+    const [userMeals, setUserMeals] = useState([]);
+    const total = userMeals.reduce((sum, meal) => sum + meal.price, 0);
 
-    // const [userMeals, setUserMeals] = useState([]);
     useEffect(() => {
         async function getMeals() {
             try {
-                const response = await api.get("/meals");
-                console.log("response: ",response)
-                setStarters(response.data.starter);
+                const availableMeals = await api.get("/meals");
+                console.log("response: ", availableMeals)
+                setStarters(availableMeals.data.starter);
                 console.log("starters: ", setStarters)
-                setMainCourse(response.data["main-course"]);
-                setDessert(response.data.dessert);
+                setMainCourse(availableMeals.data["main-course"]);
+                setDessert(availableMeals.data.dessert);
             } catch (error) {
                 setMessage(error.userMessage);
             }
         }
         getMeals();
-    },[] );
+    }, []);
 
-    function showMeals(title, meals) {
-        return (
-            <>
-                <h6>{title}</h6>
-                <ul>
-                    {meals.map((meal, index) => (
-                        <li key={index}>
-                            {meal.name}: {Number(meal.price).toFixed(2)} €
-                        </li>
-                    ))}
-                </ul>
-            </>
-        );
+
+    //função que remove o user-meal
+    function removeMeal(_, indexToDelete) {
+
+        // O filter() percorre o arraye devolve uma lista nova APENAS com os lugares cujo 'id' seja diferente do lugar em que acabaste de clicar.
+        const updatedMeals = userMeals.filter((meal, index) => index !== indexToDelete);
+        console.log("apagar: ", updatedMeals)
+        //Atualiza o para remover a imagem imediatamente visualmente
+        setUserMeals(updatedMeals);
+
+        // Manda a lista atualizada  para a API
+        updateMeals(updatedMeals);
+
     }
 
-    // //função que remove o lugar
-    // function removePlace(placeToDelete) {
-
-    //     // O filter() percorre o arraye devolve uma lista nova APENAS com os lugares cujo 'id' seja diferente do lugar em que acabaste de clicar.
-    //     const updatedPlaces = userMeals.filter((place) => place.id !== placeToDelete.id);
-
-    //     //Atualiza o para remover a imagem imediatamente visualmente
-    //     setUserMeals(updatedPlaces);
-
-    //     // Manda a lista atualizada  para a API
-    //     updatePlaces(updatedPlaces);
-
-    // }
-
-    // carrega os dados q ue o user escolheu da api
-    // useEffect(() => {
-    //     fetch("http://localhost:3000/user-places")
-    //         .then((response) => response.json())
-    //         .then((resData) => {
-    //             setUserMeals(resData.places);
-    //         });
-    // }, []);
+    // get dos user-meals;
+    useEffect(() => {
+        async function getUserMeals() {
+            try {
+                const response = await api.get("/user-meals");
+                setUserMeals(response.data.meals || []);
+            } catch (error) {
+                setMessage(error.userMessage);
+            }
+        }
+        getUserMeals();
+    }, []);
 
     // atualizar dados visualmente de acordo com o que o user selecionou
-    // function updateVisualUserPlaces(selectedPlace) {
-    //     const prevPlaces = userMeals || [];
+    function updateVisualUserMeals(selectedMeal) {
+        const prevMeals = userMeals || [];
+        const updatedMeals = [selectedMeal, ...prevMeals];
 
-    //     if (prevPlaces.some((place) => place.id === selectedPlace.id)) {
-    //         return;
-    //     }
+        setUserMeals(updatedMeals);
 
-    //     const updatedPlaces = [selectedPlace, ...prevPlaces];
-
-    //     setUserMeals(updatedPlaces);
-
-    //     //actualizar dados no servidor, para que quando eu faça refresh ele carregue os dados 'guardados'
-    //     updatePlaces(updatedPlaces)
-    // }
-
-
+        //actualizar dados no servidor, para que quando eu faça refresh ele carregue os dados 'guardados'
+        updateMeals(updatedMeals)
+    }
+    console.log("userMEals: ", userMeals)
     return (<div>
         <h3>Menu</h3>
-        {/* <PlacesForm onPlaceAdded={(place) => setAvailableMeals((prev) => [...prev, place])} /> */}
-        {/* <Places places={userMeals} title="Lugares Escolhidos" fallbackText="Ainda não existem lugares escolhidos pelo user on" onSelectPlace={removePlace} /> */}
-        {/* <Places places={availableMeals} title='Lugares Disponíveis para visitar' fallbackText='Não existem lugares disponíveis' onSelectPlace={updateVisualUserPlaces} /> */}
+
         {message && <div className="alert theme-danger" role="alert">{message}</div>}
-        {showMeals("Entradas", starters)}
-        {showMeals("Pratos Principais", mainCourse)}
-        {showMeals("Sobremesas", dessert)}
-        
+        <div>
+            <MealsList meals={userMeals} title="Carrinho" fallbackText="O carrinho está vazio" onSelectPlace={removeMeal} />
+            <h4 className="price">Total: {total} €</h4>
+            <button className='btn-solid theme-accent'> Encomendar </button>
+
+        </div>
+        <MealsList meals={starters} title='Menu' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />
+        <MealsList meals={mainCourse} title='Menu' fallbackText='Não existem pratos principais no Menu' onSelectPlace={updateVisualUserMeals} />
+        <MealsList meals={dessert} title='Menu' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />
 
     </div>)
 }

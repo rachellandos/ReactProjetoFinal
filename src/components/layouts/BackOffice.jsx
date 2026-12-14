@@ -19,7 +19,7 @@ export default function BackOffice() {
                         <button className="btn-outline theme-accent" onClick={logout}>Logout</button>
                     {(user.role == 'admin') &&
                         <>
-                            <Link className="nav-link" to="/add-meals">Adicionar Pratos</Link> <br />
+                            <Link className="nav-link" to="/management/add-meals">Adicionar Pratos</Link> <br />
                         </>
                     }
                 </div>

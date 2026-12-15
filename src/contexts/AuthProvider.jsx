@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AuthContext } from "./AuthContext";
+import api from "../services/api";
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() =>
@@ -8,19 +9,15 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (credentials) => {
         try {
-            const response = await fetch("http://localhost:3000/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(credentials),
-            });
-            if (!response.ok) return false; // 422 = credenciais inválidas
-
-            const data = await response.json(); // { name, role }
+            const response = await api.post("/login", credentials);
+            const data = response.data;
             setUser(data);
-            localStorage.setItem("user", JSON.stringify(data));
-            return true;
-        } catch {
-            return false;
+            localStorage.setItem("user", JSON.stringify(data));  
+            return data;
+        
+        } catch(error) {
+            console.log("erro", error)
+            return null;
         }
     };
 

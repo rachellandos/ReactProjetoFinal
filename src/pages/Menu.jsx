@@ -41,7 +41,7 @@ export default function Menu() {
         setUserMeals(updatedMeals);
 
         // Manda a lista atualizada  para a API
-        updateMeals(updatedMeals);
+        updateMeals(updatedMeals, user);;
 
     }
 
@@ -49,24 +49,25 @@ export default function Menu() {
     useEffect(() => {
         async function getUserMeals() {
             try {
-                const response = await api.get("/user-meals");
+                const response = await api.get(`/user-meals?email=${user.email}`);
                 setUserMeals(response.data.meals || []);
             } catch (error) {
                 setMessage(error.userMessage);
             }
         }
         getUserMeals();
-    }, []);
+    }, [user.email]);
 
     // atualizar dados visualmente de acordo com o que o user selecionou
     function updateVisualUserMeals(selectedMeal) {
         const prevMeals = userMeals || [];
-        const updatedMeals = [selectedMeal, ...prevMeals];
+        const mealsAndUser = { ...selectedMeal, userId: user.email }
+        const updatedMeals = [mealsAndUser, ...prevMeals];
 
         setUserMeals(updatedMeals);
 
         //actualizar dados no servidor, para que quando eu faça refresh ele carregue os dados 'guardados'
-        updateMeals(updatedMeals)
+        updateMeals(updatedMeals, user);
     }
     console.log("userMeals: ", userMeals)
     return (<div>

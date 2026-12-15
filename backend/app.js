@@ -56,8 +56,16 @@ app.get("/users", async (req, res) => {
 //////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////
 app.put("/user-meals", async (req, res) => {
-  const meals = req.body.meals;
-  await fs.writeFile("./data/user-meals.json", JSON.stringify(meals));
+  const { email, meals } = req.body;
+  const all = JSON.parse(await fs.readFile("./data/user-meals.json"));
+
+  const others = all.filter((m) => m.userId !== email); // os dos outros ficam
+  const mine = meals.map((m) => ({ ...m, userId: email })); // marca os meus
+
+  await fs.writeFile(
+    "./data/user-meals.json",
+    JSON.stringify([...others, ...mine], null, 2)
+  );
   res.status(200).json({ message: "User meals updated!" });
 });
 
@@ -65,7 +73,8 @@ app.put("/user-meals", async (req, res) => {
 app.get("/user-meals", async (req, res) => {
   const fileContent = await fs.readFile("./data/user-meals.json");
   const meals = JSON.parse(fileContent);
-  res.status(200).json({ meals });
+  const mine = meals.filter((meal) => meal.userId === req.query.email);
+  res.status(200).json({ meals: mine });
 });
 
 //////////////////////////////////////////////////////////////
@@ -123,6 +132,7 @@ app.post("/login", async (req, res) => {
 
   const AuthUser = {
     name: login.name,
+    email: login.email,
     role: login.role,
   };
 

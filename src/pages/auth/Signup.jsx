@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../../services/api";
 
 export default function Signup() {
     const [passMatch, setPassMatch] = useState(true);
     const navigate = useNavigate();
+    const [message, setMessage] = useState();
 
     async function registerUser(event) {
         event.preventDefault();
@@ -30,18 +32,10 @@ export default function Signup() {
 
         //pedido à api
         try {
-            const response = await fetch("http://localhost:3000/signup", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(user),
-            });
-
-            if (!response.ok) {
-                throw new Error("Falha no registo");
-            }
-
+            await api.post("/signup", user)
             navigate("/", { state: { message: "User adicionado com sucesso!" } });
         } catch (error) {
+            setMessage(error.userMessage || "Falha no registo. Tenta novamente.");
             console.error(error.message);
             // opcional: mostrar erro ao utilizador com um useState
         }
@@ -49,6 +43,7 @@ export default function Signup() {
 
     return (
         <div>
+            {message && <div className="alert theme-danger" role="alert">{message}</div>}
             <h6>Registo de Users</h6>
             <form onSubmit={registerUser}>
                 <div className="mb-5">

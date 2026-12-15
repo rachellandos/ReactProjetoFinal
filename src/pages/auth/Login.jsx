@@ -3,7 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 export default function Login() {
     const navigate = useNavigate();
-    const { login, user } = useAuth();
+    const { login } = useAuth();
 
 
 
@@ -18,7 +18,7 @@ export default function Login() {
 
 
         if (success) {
-            (user.role == "customer" ? navigate("/") : navigate("/management"))
+            (success.role == "customer" ? navigate("/") : navigate("/management"))
         } else {
             alert("User com dados inválidos!");
         }

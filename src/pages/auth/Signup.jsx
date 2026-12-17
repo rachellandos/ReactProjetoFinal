@@ -26,7 +26,7 @@ export default function Signup() {
             email: formData.get("email"),
             password: formData.get("password"),
             termsAndConditions: true,
-            role: "student",
+            role: "customer",
         };
 
 

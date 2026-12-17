@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { updateMeals } from '../https';
-import api from '../services/api';
+import { readAllMeals, readAllUserMeals, updateMeals } from '../https';
+// import api from '../services/api';
 import MealsList from '../components/MealsList/MealsList';
 import { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
+import Encomendar from './OrderConfirmationReq';
 
 export default function Menu() {
     const [starters, setStarters] = useState([])
@@ -12,13 +13,13 @@ export default function Menu() {
     const [message, setMessage] = useState();
     const [userMeals, setUserMeals] = useState([]);
     const total = userMeals.reduce((sum, meal) => sum + meal.price, 0);
-    const {user} = useContext(AuthContext)
+    const { user } = useContext(AuthContext)
 
     useEffect(() => {
-        async function getMeals() {
+        async function loadMeals() {
             try {
-                const availableMeals = await api.get("/meals");
-                // console.log("response: ", availableMeals)
+                const availableMeals = await readAllMeals();
+                // console.log("response: ", availableMeals.data)
                 setStarters(availableMeals.data.starter);
                 // console.log("starters: ", setStarters)
                 setMainCourse(availableMeals.data["main-course"]);
@@ -27,7 +28,7 @@ export default function Menu() {
                 setMessage(error.userMessage);
             }
         }
-        getMeals();
+        loadMeals();
     }, []);
 
 
@@ -47,16 +48,16 @@ export default function Menu() {
 
     // get dos user-meals;
     useEffect(() => {
-        async function getUserMeals() {
+        async function loadUserMeals() {
             try {
-                const response = await api.get(`/user-meals?email=${user.email}`);
+                const response = await readAllUserMeals(user);
                 setUserMeals(response.data.meals || []);
             } catch (error) {
                 setMessage(error.userMessage);
             }
         }
-        getUserMeals();
-    }, [user.email]);
+        loadUserMeals();
+    }, [user, user.email]);
 
     // atualizar dados visualmente de acordo com o que o user selecionou
     function updateVisualUserMeals(selectedMeal) {
@@ -74,13 +75,13 @@ export default function Menu() {
         <h3>Menu</h3>
 
         {message && <div className="alert theme-danger" role="alert">{message}</div>}
-        {(user.role != "admin") && (
+        {(user.role != "admin" && userMeals.length > 0) && (
             <div>
                 <MealsList meals={userMeals} title="Carrinho" fallbackText="O carrinho está vazio" onSelectPlace={removeMeal} />
                 <h4 className="price">Total: {total} €</h4>
-                <button className='btn-solid theme-accent'> Encomendar </button>
+                <Encomendar />
             </div>
-    )}        
+        )}
         <MealsList meals={starters} title='Entradas' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />
         <MealsList meals={mainCourse} title='Pratos Principais' fallbackText='Não existem pratos principais no Menu' onSelectPlace={updateVisualUserMeals} />
         <MealsList meals={dessert} title='Sobremesas' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />

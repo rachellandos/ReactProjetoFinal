@@ -82,6 +82,18 @@ app.get("/user-meals", async (req, res) => {
 ////////////////////   ORDERS   //////////////////////////////
 //////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////
+// poost das orders
+app.post("/orders", async (req, res) => {
+  const fileContent = await fs.readFile("./data/orders.json");
+  const orders = JSON.parse(fileContent);
+
+  const newOrder = req.body;
+  orders.push(newOrder);
+
+  await fs.writeFile("./data/orders.json", JSON.stringify(orders, null, 2));
+  res.status(200).json({ message: "Order created!" });
+});
+
 app.put("/orders", async (req, res) => {
   const orders = req.body.orders;
   await fs.writeFile("./data/orders.json", JSON.stringify(orders));

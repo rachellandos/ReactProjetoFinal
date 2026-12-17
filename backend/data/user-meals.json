@@ -1,7 +1,13 @@
 [
   {
     "type": "starter",
-    "name": "creme de cenoura",
+    "name": "sopa de peixe",
+    "price": 8,
+    "userId": "claudia@gmail.com"
+  },
+  {
+    "type": "dessert",
+    "name": "tiramisu",
     "price": 6,
     "userId": "claudia@gmail.com"
   },

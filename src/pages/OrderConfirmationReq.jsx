@@ -1,10 +1,10 @@
 import { useContext, useState } from "react";
 import MealsList from "../components/MealsList/MealsList";
-import api from "../services/api";
-import { readAllUserMeals } from "../https";
+import { createOrder, readAllUserMeals, updateMeals } from "../https";
 import { AuthContext } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
+
 
 export default function Encomendar() {
     const [userMeals, setUserMeals] = useState([]);
@@ -18,8 +18,8 @@ export default function Encomendar() {
     async function getUserMeals() {
         try {
             const response = await readAllUserMeals(user);
-            console.log("response: ", response)
-            setUserMeals(response.data.meals || []);
+            // console.log("response: ", response)
+            setUserMeals(response || []);
         } catch (error) {
             setMessage(error.userMessage);
         }
@@ -30,21 +30,24 @@ export default function Encomendar() {
         event.preventDefault();
 
         const items = userMeals.map((userMeal) => userMeal.name)
-        const orderDetails = {user: user.email, items: items, date: moment().format('DD MM YYYY hh:mm:ss')}
+        const orderDetails = {user: user.name, items: items, date: moment().format('DD MM YYYY hh:mm:ss'), status: "pending"}
 
         try {
-            const response = await api.post("/orders", orderDetails);
+            const response = await createOrder(orderDetails);
             setIsError(false);
-            console.log(response.data)
+            await updateMeals([], user);
+            setUserMeals([])
+            console.log(response)
             navigate("/", { state: { message: "Pedido realizado com sucesso!" } });
 
             
         } catch (error) {
             setIsError(true);
             setMessage(error.userMessage);
-            console.error(error.message);
+            // console.error(error.message);
             // opcional: mostrar erro ao utilizador com um useState
         }
+
     }
 
 

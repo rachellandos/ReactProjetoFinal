@@ -7,7 +7,7 @@ import api from "./services/api"
 
 export async function readAllMeals() {
     const allMeals = await api.get("/meals");
-    return allMeals
+    return allMeals.data
 }
 
 
@@ -17,7 +17,7 @@ export async function readAllMeals() {
 //////////////////////////////////////////////////
 export async function readAllUserMeals( user) {
     const allUserMeals = await api.get(`/user-meals?email=${user.email}`);
-    return allUserMeals
+    return allUserMeals.data.meals
 }
 
 export async function updateMeals(userMeals, user) {
@@ -35,7 +35,20 @@ export async function updateMeals(userMeals, user) {
 //////////////////////////////////////////////////
 ///////////////// ORDERS /////////////////////////
 //////////////////////////////////////////////////
+export async function createOrder(orderDetails) {
+    const newOrder = await api.post("/orders", orderDetails)
+    return newOrder.data
+}
 
+export async function readAllOrders() {
+    const allOrders = await api.get("/orders")
+    return allOrders.data
+}
+
+export async function updateOrderStatus(id, status) {
+    const response = await api.put(`/orders/${id}`, { status });
+    return response.data;
+}
 //////////////////////////////////////////////////
 ////////////////// MEALS /////////////////////////
 //////////////////////////////////////////////////

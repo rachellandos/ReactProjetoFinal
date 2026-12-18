@@ -5,6 +5,7 @@ import MealsList from '../components/MealsList/MealsList';
 import { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 import Encomendar from './OrderConfirmationReq';
+import './Menu.css'
 
 export default function Menu() {
     const [starters, setStarters] = useState([])
@@ -20,10 +21,10 @@ export default function Menu() {
             try {
                 const availableMeals = await readAllMeals();
                 // console.log("response: ", availableMeals.data)
-                setStarters(availableMeals.data.starter);
+                setStarters(availableMeals.starter);
                 // console.log("starters: ", setStarters)
-                setMainCourse(availableMeals.data["main-course"]);
-                setDessert(availableMeals.data.dessert);
+                setMainCourse(availableMeals["main-course"]);
+                setDessert(availableMeals.dessert);
             } catch (error) {
                 setMessage(error.userMessage);
             }
@@ -51,7 +52,7 @@ export default function Menu() {
         async function loadUserMeals() {
             try {
                 const response = await readAllUserMeals(user);
-                setUserMeals(response.data.meals || []);
+                setUserMeals(response || []);
             } catch (error) {
                 setMessage(error.userMessage);
             }
@@ -60,7 +61,7 @@ export default function Menu() {
     }, [user, user.email]);
 
     // atualizar dados visualmente de acordo com o que o user selecionou
-    function updateVisualUserMeals(selectedMeal) {
+    function postUserMeals(selectedMeal) {
         const prevMeals = userMeals || [];
         const mealsAndUser = { ...selectedMeal, userId: user.email }
         const updatedMeals = [mealsAndUser, ...prevMeals];
@@ -70,7 +71,7 @@ export default function Menu() {
         //actualizar dados no servidor, para que quando eu faça refresh ele carregue os dados 'guardados'
         updateMeals(updatedMeals, user);
     }
-    console.log("userMeals: ", userMeals)
+    // console.log("userMeals: ", userMeals)
     return (<div>
         <h3>Menu</h3>
 
@@ -82,9 +83,9 @@ export default function Menu() {
                 <Encomendar />
             </div>
         )}
-        <MealsList meals={starters} title='Entradas' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />
-        <MealsList meals={mainCourse} title='Pratos Principais' fallbackText='Não existem pratos principais no Menu' onSelectPlace={updateVisualUserMeals} />
-        <MealsList meals={dessert} title='Sobremesas' fallbackText='Não existem entradas no Menu' onSelectPlace={updateVisualUserMeals} />
+        <MealsList meals={starters} title='Entradas' fallbackText='Não existem entradas no Menu' onSelectPlace={postUserMeals} />
+        <MealsList meals={mainCourse} title='Pratos Principais' fallbackText='Não existem pratos principais no Menu' onSelectPlace={postUserMeals} />
+        <MealsList meals={dessert} title='Sobremesas' fallbackText='Não existem entradas no Menu' onSelectPlace={postUserMeals} />
 
     </div>)
 }

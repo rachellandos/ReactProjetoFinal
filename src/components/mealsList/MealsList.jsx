@@ -1,4 +1,3 @@
-import './MealsList.css';
 
 export default function MealsList({ title, meals = [], fallbackText, onSelectPlace }) {
     return (

@@ -87,16 +87,25 @@ app.post("/orders", async (req, res) => {
   const fileContent = await fs.readFile("./data/orders.json");
   const orders = JSON.parse(fileContent);
 
-  const newOrder = req.body;
+  const newOrder = { ...req.body, id: orders.length + 1 };
   orders.push(newOrder);
 
   await fs.writeFile("./data/orders.json", JSON.stringify(orders, null, 2));
   res.status(200).json({ message: "Order created!" });
 });
 
-app.put("/orders", async (req, res) => {
-  const orders = req.body.orders;
-  await fs.writeFile("./data/orders.json", JSON.stringify(orders));
+app.put("/orders/:id", async (req, res) => {
+  const orderId=Number(req.params.id);
+  const newStatus = req.body.status;
+  
+  const fileContent = await fs.readFile("./data/orders.json");
+  const orders = JSON.parse(fileContent);
+
+  const orderToUpdate = orders.find((order) => order.id == orderId);
+  
+  orderToUpdate.status = newStatus
+
+  await fs.writeFile("./data/orders.json", JSON.stringify(orders, null,2));
   res.status(200).json({ message: "Orders updated!" });
 });
 

@@ -1,0 +1,123 @@
+.kitchen {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.kitchen-title {
+    margin-bottom: 1.5rem;
+    font-family: Georgia, serif;
+    color: #3b2a1e;
+    text-align: center;
+}
+
+.kitchen-empty {
+    padding: 2rem;
+    text-align: center;
+    color: #8a7a6b;
+    border: 2px dashed #eadfd2;
+    border-radius: 12px;
+}
+
+.kitchen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.kitchen-card {
+    display: flex;
+    flex-direction: column;
+    background: #fffdf9;
+    border: 1px solid #eee4d8;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(60, 40, 20, 0.08);
+    overflow: hidden;
+}
+
+.kitchen-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid #c8873a;
+}
+
+.kitchen-card-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #3b2a1e;
+}
+
+.kitchen-badge {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    color: #8a5a10;
+    background: #fdecc8;
+}
+
+.status-em-confecção {
+    color: #1f5f8b;
+    background: #d9ecf9;
+}
+
+.status-entregue {
+    color: #2d6a3e;
+    background: #d9f0e0;
+}
+
+.kitchen-items {
+    flex: 1;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    list-style: none;
+}
+
+.kitchen-items li {
+    padding: 0.5rem 0;
+    color: #3b2a1e;
+    border-bottom: 1px dashed #eadfd2;
+}
+
+.kitchen-items li:last-child {
+    border-bottom: none;
+}
+
+.kitchen-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.75rem 1.25rem 1rem;
+}
+
+.kitchen-btn {
+    padding: 0.55rem 1.4rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.kitchen-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.kitchen-btn.accept {
+    background: #c8873a;
+}
+
+.kitchen-btn.done {
+    background: #3d8b57;
+}

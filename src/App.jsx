@@ -9,11 +9,11 @@ import ErrorPage from './pages/ErrorPage';
 import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
 import { AuthProvider } from './contexts/AuthProvider'
-import Meals from './pages/Meals';
 import Menu from './pages/Menu';
 import HomepageBO from './pages/HomepageBO';
 import BackOffice from './components/layouts/BackOffice';
 import ProtectedRoute from './components/layouts/ProtectedRoute';
+import Manager from './pages/Manager';
 
 const routes = createBrowserRouter([
   {
@@ -41,7 +41,7 @@ const routes = createBrowserRouter([
       {
         element: <ProtectedRoute allowedRoles={["admin"]} />,
         children: [
-          { path: "/management/add-meals", element: <Meals /> },
+          { path: "/management/add-meals", element: <Manager /> },
         ]
       }
     ]

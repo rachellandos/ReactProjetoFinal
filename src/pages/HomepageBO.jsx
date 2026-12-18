@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import Menu from "./Menu";
+import AllOrders from "./DashboardCozinha";
 
 export default function HomepageBO() {
 
@@ -23,7 +23,7 @@ export default function HomepageBO() {
 
             {message && <div className="alert theme-success" role="alert">{message}</div>}
             <h1>Homepage BackOffice</h1>
-            <Menu/>
+            <AllOrders/>
         </div>
     );
 }

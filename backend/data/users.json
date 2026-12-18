@@ -4,7 +4,7 @@
         "email": "admin@gmail.com",
         "password": "admin@gmail.com",
         "termsAndConditions": true,
-        "role": "customer"
+        "role": "admin"
     },
     {
         "name": "Rachel",
